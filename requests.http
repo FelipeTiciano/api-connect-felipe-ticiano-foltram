@@ -1,0 +1,41 @@
+### Página inicial
+GET http://localhost:3000/
+
+### Listar usuários
+GET http://localhost:3000/usuarios
+
+### Buscar usuário pelo ID
+GET http://localhost:3000/usuarios/1
+
+### Cadastrar usuário
+POST http://localhost:3000/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Felipe Silva",
+  "email": "felipe@email.com",
+  "idade": 22,
+  "ativo": true
+}
+
+### Atualizar usuário
+PUT http://localhost:3000/usuarios/1
+Content-Type: application/json
+
+{
+  "nome": "Ana Souza Atualizada",
+  "email": "ana.atualizada@email.com",
+  "idade": 25,
+  "ativo": true
+}
+
+### Atualizar parcialmente
+PATCH http://localhost:3000/usuarios/1
+Content-Type: application/json
+
+{
+  "ativo": false
+}
+
+### Remover usuário
+DELETE http://localhost:3000/usuarios/2
