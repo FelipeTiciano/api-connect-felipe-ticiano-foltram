@@ -7,7 +7,9 @@ const app = express();
 app.disable("x-powered-by");
 
 // Limite reduzido para evitar requisições JSON desnecessariamente grandes.
-// This API does not need compressed request bodies. Disabling inflation also\n// avoids the body-parser compressed-body denial-of-service issue in older versions.\napp.use(express.json({ limit: "16kb", inflate: false }));
+// This API does not need compressed request bodies. Disabling inflation also
+// avoids the body-parser compressed-body denial-of-service issue in older versions.
+app.use(express.json({ limit: "16kb", inflate: false }));
 
 app.get("/", (req, res) => {
   return res.status(200).json({
