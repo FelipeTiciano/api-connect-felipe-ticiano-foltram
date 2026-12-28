@@ -33,6 +33,8 @@ $env:API_TOKEN = "COLE_SEU_TOKEN_AQUI"
 
 Não coloque o token no código, no README ou no Git. A variável configurada dessa forma vale apenas para a janela atual do terminal.
 
+A API limita corpos JSON a 16 KB e rejeita requisições comprimidas (`Content-Encoding`). Como a aplicação não precisa receber corpos comprimidos, isso também reduz a exposição ao problema de negação de serviço corrigido nas versões recentes do `body-parser`. O lockfile foi atualizado para `body-parser` 2.4.0 e `qs` 6.17.2.
+
 ## Execução
 
 Ambiente normal:
