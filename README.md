@@ -96,6 +96,16 @@ A rota raiz `GET /` permanece pública apenas como verificação básica de disp
 - `413 Payload Too Large`: corpo da requisição acima de 16 KB.
 - `503 Service Unavailable`: token não configurado no ambiente da aplicação.
 
+## Testes
+
+Execute os testes automatizados de autenticação e limites de requisição com:
+
+```bash
+npm test
+```
+
+Os testes usam o executor nativo do Node.js e não adicionam dependências.
+
 ## Observação
 
 Os dados são armazenados temporariamente em um array em memória. Ao reiniciar o servidor, as alterações são descartadas. Esta é uma API de estudo, não uma implantação pronta para receber dados reais.
