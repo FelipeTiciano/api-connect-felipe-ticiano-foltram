@@ -1,5 +1,6 @@
 const { after, before, test } = require("node:test");
-const assert = require("node:assert/strict");\nconst { gzipSync } = require("node:zlib");
+const assert = require("node:assert/strict");
+const { gzipSync } = require("node:zlib");
 
 process.env.API_TOKEN = "test-only-token-not-for-production";
 
