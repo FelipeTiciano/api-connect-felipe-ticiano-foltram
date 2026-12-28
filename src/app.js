@@ -1,15 +1,19 @@
 const express = require("express");
 const usersRoutes = require("./routes/usersRoutes");
+const requireApiToken = require("./middlewares/requireApiToken");
 
 const app = express();
 
-// Middleware global para interpretar requisições com corpo em JSON.
-app.use(express.json());
+app.disable("x-powered-by");
+
+// Limite reduzido para evitar requisições JSON desnecessariamente grandes.
+app.use(express.json({ limit: "16kb" }));
 
 app.get("/", (req, res) => {
   return res.status(200).json({
     sucesso: true,
     mensagem: "API Connect está funcionando.",
+    autenticacao: "Bearer token obrigatório nos endpoints /usuarios.",
     endpoints: {
       listarUsuarios: "GET /usuarios",
       buscarUsuario: "GET /usuarios/:id",
@@ -20,7 +24,7 @@ app.get("/", (req, res) => {
   });
 });
 
-app.use("/usuarios", usersRoutes);
+app.use("/usuarios", requireApiToken, usersRoutes);
 
 // Tratamento de rota inexistente.
 app.use((req, res) => {
