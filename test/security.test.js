@@ -1,5 +1,5 @@
 const { after, before, test } = require("node:test");
-const assert = require("node:assert/strict");
+const assert = require("node:assert/strict");\nconst { gzipSync } = require("node:zlib");
 
 process.env.API_TOKEN = "test-only-token-not-for-production";
 
@@ -50,6 +50,20 @@ test("permite consulta com token válido", async () => {
   const body = await response.json();
   assert.equal(body.sucesso, true);
   assert.ok(Array.isArray(body.dados));
+});
+
+test("rejeita corpos JSON comprimidos", async () => {
+  const response = await fetch(`${baseUrl}/usuarios`, {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer test-only-token-not-for-production",
+      "Content-Type": "application/json",
+      "Content-Encoding": "gzip"
+    },
+    body: gzipSync(Buffer.from(JSON.stringify({ nome: "Teste" })))
+  });
+
+  assert.equal(response.status, 415);
 });
 
 test("rejeita corpos JSON acima de 16 KB", async () => {
